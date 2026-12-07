@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Neural network-based Collaborative Filtering (NeuMF) outperforms traditional non-neural baselines (such as nearest-neighbor, graph-based, and linear methods) on top-n item recommendation tasks.",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Paper A claims that NeuMF significantly outperforms state-of-the-art baselines on both MovieLens and Pinterest (achieving an average relative improvement of 4.5% over eALS and 4.9% over BPR), explicitly omitting item-item models like SLIM and tuning only neighborhood sizes for ItemKNN. Conversely, Paper B demonstrates that Paper A's conclusions stem from methodological flaws—specifically selecting training epochs on the test set and using weakly tuned or omitted baselines—and shows that properly tuned simple baselines outperform NeuMF (e.g., ItemKNN achieves 0.8744 HR@10 vs. NeuMF's 0.8719 on Pinterest, and SLIM achieves 0.7161 HR@10 vs. NeuMF's 0.7120 on MovieLens 1M)."
+}

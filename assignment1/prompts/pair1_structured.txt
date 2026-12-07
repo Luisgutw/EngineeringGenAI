@@ -1,0 +1,253 @@
+Compare Paper A and Paper B and identify their main scientific disagreement.
+
+First identify the research question shared by both papers. Compare what each
+paper found and check whether differences in the methods, baselines, data,
+time periods, or experimental conditions affect the comparison. Then choose
+the conflict type that best explains the disagreement and cite a concrete
+finding from each paper in your explanation.
+
+Choose exactly one conflict type:
+- contradictory_results
+- methodological_disagreement
+- replication_failure
+- scope_mismatch
+- effect_size_disagreement
+- outdated_information
+
+Return only a valid JSON object with these three fields:
+{
+  "conflicting_claim": "State the specific scientific claim under dispute.",
+  "conflict_type": "Use one of the values listed above.",
+  "explanation": "Explain the disagreement in two to four sentences."
+}
+
+Use the supplied text as evidence. Do not invent missing details.
+
+Paper A:
+Abstract:
+In recent years, deep neural networks have yielded immense
+success on speech recognition, computer vision and natural
+language processing. However, the exploration of deep neural networks on recommender systems has received relatively
+less scrutiny. In this work, we strive to develop techniques
+based on neural networks to tackle the key problem in recommendation — collaborative filtering — on the basis of
+implicit feedback.
+Although some recent work has employed deep learning
+for recommendation, they primarily used it to model auxiliary information, such as textual descriptions of items and
+acoustic features of musics. When it comes to model the key
+factor in collaborative filtering — the interaction between
+user and item features, they still resorted to matrix factorization and applied an inner product on the latent features
+of users and items.
+By replacing the inner product with a neural architecture
+that can learn an arbitrary function from data, we present
+a general framework named NCF, short for Neural networkbased Collaborative Filtering. NCF is generic and can express and generalize matrix factorization under its framework. To supercharge NCF modelling with non-linearities,
+we propose to leverage a multi-layer perceptron to learn the
+user–item interaction function. Extensive experiments on
+two real-world datasets show significant improvements of our
+proposed NCF framework over the state-of-the-art methods.
+Empirical evidence shows that using deeper layers of neural
+networks offers better recommendation performance.
+
+4. EXPERIMENTS
+In this section, we conduct experiments with the aim of
+answering the following research questions:
+RQ1 Do our proposed NCF methods outperform the stateof-the-art implicit collaborative filtering methods?
+RQ2 How does our proposed optimization framework (log
+loss with negative sampling) work for the recommendation task?
+RQ3 Are deeper layers of hidden units helpful for learning
+from user–item interaction data?
+In what follows, we first present the experimental settings,
+followed by answering the above three research questions.
+4.1 Experimental Settings
+Datasets. We experimented with two publicly accessible
+datasets: MovieLens4
+and Pinterest5
+. The characteristics of
+the two datasets are summarized in Table 1.
+1. MovieLens. This movie rating dataset has been
+widely used to evaluate collaborative filtering algorithms.
+We used the version containing one million ratings, where
+each user has at least 20 ratings. While it is an explicit
+feedback data, we have intentionally chosen it to investigate
+the performance of learning from the implicit signal [21] of
+explicit feedback. To this end, we transformed it into implicit data, where each entry is marked as 0 or 1 indicating
+whether the user has rated the item.
+2. Pinterest. This implicit feedback data is constructed
+by [8] for evaluating content-based image recommendation.
+The original data is very large but highly sparse. For example, over 20% of users have only one pin, making it difficult
+to evaluate collaborative filtering algorithms. As such, we
+filtered the dataset in the same way as the MovieLens data
+that retained only users with at least 20 interactions (pins).
+This results in a subset of the data that contains 55, 187
+users and 1, 500, 809 interactions. Each interaction denotes
+whether the user has pinned the image to her own board.
+Evaluation Protocols. To evaluate the performance of
+item recommendation, we adopted the leave-one-out evaluation, which has been widely used in literature [1, 14, 27].
+For each user, we held-out her latest interaction as the test
+set and utilized the remaining data for training. Since it is
+too time-consuming to rank all items for every user during
+evaluation, we followed the common strategy [6, 21] that
+randomly samples 100 items that are not interacted by the
+user, ranking the test item among the 100 items. The performance of a ranked list is judged by Hit Ratio (HR) and Normalized Discounted Cumulative Gain (NDCG) [11]. Without special mention, we truncated the ranked list at 10 for
+both metrics. As such, the HR intuitively measures whether
+the test item is present on the top-10 list, and the NDCG
+accounts for the position of the hit by assigning higher scores
+to hits at top ranks. We calculated both metrics for each
+test user and reported the average score.
+Baselines. We compared our proposed NCF methods (GMF,
+MLP and NeuMF) with the following methods:
+- ItemPop. Items are ranked by their popularity judged
+by the number of interactions. This is a non-personalized
+method to benchmark the recommendation performance [27].
+- ItemKNN [31]. This is the standard item-based collaborative filtering method. We followed the setting of [19]
+to adapt it for implicit data.
+- BPR [27]. This method optimizes the MF model of
+Equation 2 with a pairwise ranking loss, which is tailored
+to learn from implicit feedback. It is a highly competitive
+baseline for item recommendation. We used a fixed learning
+rate, varying it and reporting the best performance.
+- eALS [14]. This is a state-of-the-art MF method for
+item recommendation. It optimizes the squared loss of Equation 5, treating all unobserved interactions as negative instances and weighting them non-uniformly by the item popularity. Since eALS shows superior performance over the
+uniform-weighting method WMF [19], we do not further report WMF’s performance.
+As our proposed methods aim to model the relationship
+between users and items, we mainly compare with user–
+item models. We leave out the comparison with item–item
+models, such as SLIM [25] and CDAE [44], because the performance difference may be caused by the user models for
+personalization (as they are item–item model).
+Parameter Settings. We implemented our proposed methods based on Keras6
+. To determine hyper-parameters of
+NCF methods, we randomly sampled one interaction for
+6
+https://github.com/hexiangnan/neural_
+collaborative_filtering
+each user as the validation data and tuned hyper-parameters
+on it. All NCF models are learnt by optimizing the log loss
+of Equation 7, where we sampled four negative instances
+per positive instance. For NCF models that are trained
+from scratch, we randomly initialized model parameters with
+a Gaussian distribution (with a mean of 0 and standard
+deviation of 0.01), optimizing the model with mini-batch
+Adam [20]. We tested the batch size of [128, 256, 512, 1024],
+and the learning rate of [0.0001 ,0.0005, 0.001, 0.005]. Since
+the last hidden layer of NCF determines the model capability, we term it as predictive factors and evaluated the
+factors of [8, 16, 32, 64]. It is worth noting that large factors
+may cause overfitting and degrade the performance. Without special mention, we employed three hidden layers for
+MLP; for example, if the size of predictive factors is 8, then
+the architecture of the neural CF layers is 32 → 16 → 8, and
+the embedding size is 16. For the NeuMF with pre-training,
+α was set to 0.5, allowing the pre-trained GMF and MLP to
+contribute equally to NeuMF’s initialization.
+4.2 Performance Comparison (RQ1)
+Figure 4 shows the performance of HR@10 and NDCG@10
+with respect to the number of predictive factors. For MF
+methods BPR and eALS, the number of predictive factors
+is equal to the number of latent factors. For ItemKNN, we
+tested different neighbor sizes and reported the best performance. Due to the weak performance of ItemPop, it is
+omitted in Figure 4 to better highlight the performance difference of personalized methods.
+First, we can see that NeuMF achieves the best performance on both datasets, significantly outperforming the stateof-the-art methods eALS and BPR by a large margin (on
+average, the relative improvement over eALS and BPR is
+4.5% and 4.9%, respectively). For Pinterest, even with a
+small predictive factor of 8, NeuMF substantially outperforms that of eALS and BPR with a large factor of 64. This
+indicates the high expressiveness of NeuMF by fusing the
+linear MF and non-linear MLP models. Second, the other
+two NCF methods — GMF and MLP — also show quite
+strong performance. Between them, MLP slightly underperforms GMF. Note that MLP can be further improved by
+adding more hidden layers (see Section 4.4), and here we
+only show the performance of three layers. For small predictive factors, GMF outperforms eALS on both datasets;
+although GMF suffers from overfitting for large factors, its
+best performance obtained is better than (or on par with)
+that of eALS. Lastly, GMF shows consistent improvements
+over BPR, admitting the effectiveness of the classificationaware log loss for the recommendation task, since GMF and
+BPR learn the same MF model but with different objective
+functions.
+Figure 5 shows the performance of Top-K recommended
+lists where the ranking position K ranges from 1 to 10. To
+make the figure more clear, we show the performance of
+NeuMF rather than all three NCF methods. As can be
+seen, NeuMF demonstrates consistent improvements over
+other methods across positions, and we further conducted
+one-sample paired t-tests, verifying that all improvements
+are statistically significant for p < 0.01. For baseline methods, eALS outperforms BPR on MovieLens with about 5.1%
+relative improvement, while underperforms BPR on Pinterest in terms of NDCG. This is consistent with [14]’s finding
+that BPR can be a strong performer for ranking performance
+owing to its pairwise ranking-aware learner. The neighborbased ItemKNN underperforms model-based methods. And
+ItemPop performs the worst, indicating the necessity of modeling users’ personalized preferences, rather than just recommending popular items to users.
+4.2.1 Utility of Pre-training
+To demonstrate the utility of pre-training for NeuMF, we
+compared the performance of two versions of NeuMF —
+with and without pre-training. For NeuMF without pretraining, we used the Adam to learn it with random initializations. As shown in Table 2, the NeuMF with pretraining achieves better performance in most cases; only
+for MovieLens with a small predictive factors of 8, the pretraining method performs slightly worse. The relative improvements of the NeuMF with pre-training are 2.2% and
+1.1% for MovieLens and Pinterest, respectively. This result justifies the usefulness of our pre-training method for
+initializing NeuMF.
+
+
+Paper B:
+Abstract:
+Deep learning techniques have become the method of choice for
+researchers working on algorithmic aspects of recommender systems. With the strongly increased interest in machine learning in
+general, it has, as a result, become difficult to keep track of what
+represents the state-of-the-art at the moment, e.g., for top-n recommendation tasks. At the same time, several recent publications
+point out problems in today’s research practice in applied machine
+learning, e.g., in terms of the reproducibility of the results or the
+choice of the baselines when proposing new models.
+In this work, we report the results of a systematic analysis of algorithmic proposals for top-n recommendation tasks. Specifically,
+we considered 18 algorithms that were presented at top-level research conferences in the last years. Only 7 of them could be reproduced with reasonable effort. For these methods, it however
+turned out that 6 of them can often be outperformed with comparably simple heuristic methods, e.g., based on nearest-neighbor or
+graph-based techniques. The remaining one clearly outperformed
+the baselines but did not consistently outperform a well-tuned nonneural linear ranking method. Overall, our work sheds light on a
+number of potential problems in today’s machine learning scholarship and calls for improved scientific practices in this area.
+
+3.5 Neural Collaborative Filtering (NCF)
+Neural network-based Collaborative Filtering [14], presented at
+WWW ’17, generalizes Matrix Factorization by replacing the inner product with a neural architecture that can learn an arbitrary
+function from the data. The proposed hybrid method (NeuMF) was
+evaluated on two datasets (MovieLens1M and Pinterest), containing 1 million and 1.5 million interactions, respectively. A leave-one
+out procedure is used in the evaluation and the original data splits
+are publicly shared by the authors. Their results show that NeuMF
+is favorable, e.g., over existing matrix factorization models, when
+using the hit rate and the NDCG as an evaluation measure using
+different list lengths up to 10.
+Parameter optimization is done on a validation set created from
+the training set. Similar to the implementation of MCRec above, the
+provided source code shows that the authors chose the number of
+epochs based on the results obtained for the test set. Since the number of epochs, however, is a parameter to tune and should not be
+determined based on the test set, we use a more appropriate implementation that finds this parameter with the validation set. For
+the ItemKNN method, the authors only varied the neighborhood
+sizes but did not test other variations.
+Table 6: Experimental results for NCF.
+Pinterest
+HR@5 NDCG@5 HR@10 NDCG@10
+TopPopular 0.1663 0.1065 0.2744 0.1412
+UserKNN 0.7001 0.5033 0.8610 0.5557
+ItemKNN 0.7100 0.5092 0.8744 0.5629
+P
+3α 0.7008 0.5018 0.8667 0.5559
+RP3
+β 0.7105 0.5116 0.8740 0.5650
+NeuMF 0.7024 0.4983 0.8719 0.5536
+Movielens 1M
+HR@5 NDCG@5 HR@10 NDCG@10
+TopPopular 0.3043 0.2062 0.4531 0.2542
+UserKNN 0.4916 0.3328 0.6705 0.3908
+ItemKNN 0.4829 0.3328 0.6596 0.3900
+P
+3α 0.4811 0.3331 0.6464 0.3867
+RP3
+β 0.4922 0.3409 0.6715 0.3991
+NeuMF 0.5486 0.3840 0.7120 0.4369
+SLIM 0.5589 0.3961 0.7161 0.4470
+Given the publicly shared information, we could reproduce the
+results from [14]. The outcomes of the experiment are shown in
+Table 6. On the Pinterest dataset, two of the personalized baselines
+were better than NeuMF on all metrics. For the MovieLens dataset,
+NeuMF outperformed our simple baselines quite clearly.
+Since the MovieLens dataset has been extensively used over the
+last decades for evaluating new models, we made additional experiments with SLIM, a simple linear method described in [33]. To
+implement SLIM, we took the standard Elastic Net implementation
+provided in the scikit-learn package for Python (ElasticNet). To
+tune the hyper-parameters on the validation set, we considered
+neighborhood sizes as in the other baselines; the ratio of l1 and l2
+regularization between 10−5
+and 1.0; and the regularization magnitude coefficient between 10−3
+and 1.0. Table 6 shows that SLIM is
+indeed better than our baselines, as expected, but also outperforms
+NeuMF on this dataset.

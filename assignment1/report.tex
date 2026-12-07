@@ -1,0 +1,136 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.65cm,top=1.15cm,bottom=1.3cm]{geometry}
+\usepackage{booktabs,tabularx,fancyvrb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\reportsection}[1]{%
+  \par\addvspace{7pt}\noindent\textbf{\large #1}\par\nopagebreak[4]%
+}
+\newcommand{\paperref}[2]{\href{https://doi.org/#2}{#1}\ (\nolinkurl{#2})}
+\DefineVerbatimEnvironment{Prompt}{Verbatim}{fontsize=\footnotesize,frame=single,framesep=3pt}
+\hypersetup{
+  pdftitle={Detecting Scientific Conflicts with Prompting},
+  pdfauthor={Luis Tristan Gutwein}
+}
+\begin{document}
+
+
+{\LARGE\bfseries Detecting Scientific Conflicts with Prompting\par}
+
+Luis Tristan Gutwein - Assignment 1
+
+\reportsection{Paper selection}
+
+I chose papers from different fields because I wanted to see how Gemini handled scientific disagreements across different kinds of research. The three pairs cover recommender systems, combat sports, and the psychology of spatial reasoning. For each topic, I looked for an original study and a follow-up that revisited the same question. All six papers were freely available as PDFs.
+
+\textbf{Neural recommendations.} He et al. (2017) found that NeuMF beat the baselines they tested on Pinterest and MovieLens. Ferrari Dacrema et al. (2019) reproduced the NeuMF results and changed the comparison. A better-tuned ItemKNN beat it on Pinterest, and adding the linear SLIM baseline changed the ranking on MovieLens. The disagreement comes from how the methods were compared.
+
+\textbf{The red advantage.} Hill and Barton (2005) found an advantage for athletes wearing red at the 2004 Olympics. Peperkoorn et al. (2024) found no significant overall advantage across 6,589 bouts, though the effect was still detectable in close bouts before 2005. The question is how far the first result generalizes across tournaments and years.
+
+\textbf{The Mozart effect.} Rauscher et al. (1995) found that students did better on a paper-folding-and-cutting task after listening to Mozart than after listening to Philip Glass or sitting in silence. Steele et al. (1999) repeated the central conditions and found similar gains in all three groups. This is a replication failure for the Mozart-specific improvement.
+
+\reportsection{Prompting strategies}
+
+I ran both prompts for each pair through the Gemini web interface. The direct prompt used empty JSON fields and gave no category list or worked example. The structured prompt guided the evidence comparison, listed the six allowed categories, and described what to put in each field.
+
+\textbf{Direct prompt}
+\begin{Prompt}
+    Compare Paper A and Paper B and identify their main scientific disagreement.
+
+    Identify the main disagreement and explain it using the evidence from both papers.
+
+    Return only a valid JSON object with these three fields:
+    {
+    "conflicting_claim": "",
+    "conflict_type": "",
+    "explanation": ""
+    }
+
+    Use the supplied text as evidence. Do not invent missing details.
+\end{Prompt}
+
+\textbf{Structured prompt}
+\begin{Prompt}
+    Compare Paper A and Paper B and identify their main scientific disagreement.
+
+    First identify the research question shared by both papers. Compare what each
+    paper found and check whether differences in the methods, baselines, data,
+    time periods, or experimental conditions affect the comparison. Then choose
+    the conflict type that best explains the disagreement and cite a concrete
+    finding from each paper in your explanation.
+
+    Choose exactly one conflict type:
+    - contradictory_results
+    - methodological_disagreement
+    - replication_failure
+    - scope_mismatch
+    - effect_size_disagreement
+    - outdated_information
+
+    Return only a valid JSON object with these three fields:
+    {
+    "conflicting_claim": "State the specific scientific claim under dispute.",
+    "conflict_type": "Use one of the values listed above.",
+    "explanation": "Explain the disagreement in two to four sentences."
+    }
+
+    Use the supplied text as evidence. Do not invent missing details.
+\end{Prompt}
+
+\reportsection{Results}
+
+I compared the six responses with the gold labels. A type counted as correct if it matched the expected category, allowing differences in spelling format such as underscores. I scored the scientific explanation separately on a scale from 1 (wrong) to 5 (as good as the reference). A claim counted as correct if it captured the main point of disagreement.
+
+\begin{tabularx}{\textwidth}{@{}Xlllc@{}}
+    \toprule
+
+    \textbf{Paper pair}    & \textbf{Prompt} & \textbf{Type correct?} & \textbf{Claim correct?} & \textbf{Explanation (1--5)} \\
+
+    \midrule
+
+    Neural recommendations & Direct          & No (own label)         & Yes                     & 4                           \\
+
+    Neural recommendations & Structured      & Yes                    & Yes                     & 4                           \\
+
+    Red advantage          & Direct          & No (own label)         & Yes                     & 4                           \\
+
+    Red advantage          & Structured      & No (wrong category)    & Yes                     & 3                           \\
+
+    Mozart effect          & Direct          & No (own label)         & Yes                     & 4                           \\
+
+    Mozart effect          & Structured      & Yes                    & Yes                     & 5                           \\
+
+    \bottomrule
+\end{tabularx}
+
+Gemini identified the main claim in all six runs. The structured prompt improved category accuracy from 0/3 to 2/3. Both prompts averaged 4/5 for the explanations. The structured Mozart answer earned 5/5 because it compared the replicated conditions, the change in group assignment and the pretest interval, and the similar gains across the three groups.
+
+\reportsection{Where the model went wrong}
+
+For the direct recommendation prompt, Gemini returned ``Empirical performance and evaluation methodology disagreement.'' Its explanation correctly described how ItemKNN and SLIM changed the comparisons, but it coined a label because the prompt did not supply the course categories. The structured answer used the expected label, \texttt{methodological\_disagreement}. Providing the list solved that problem in this case. It did not solve the red-advantage case, where Gemini chose \texttt{contradictory\_results} and gave too little weight to the different time periods and subsets.
+
+\reportsection{Can the abstracts alone reveal the conflict?}
+
+Sometimes. The Mozart abstracts make the main conflict easy to spot because one reports an improvement and the other reports a failed replication. To judge how closely the replication matched the original, I needed the methods and results: the three listening conditions, the group assignment, the interval between sessions, and the actual test scores.
+
+Two abstracts can also sound compatible even when the methods underneath them lead to conflicting conclusions. In the recommendation pair, the follow-up abstract summarizes several algorithms. I needed Section 3.5 and Table 6 to see that NeuMF's results were reproduced and that different baselines changed the ranking on the same datasets. The red-advantage abstract is more informative because it already separates the pooled result from the older close bouts. These examples show why I would use abstracts to flag a possible conflict, then retrieve the relevant methods, tables, and figures to explain it.
+
+\reportsection{AI use}
+
+I used Gemini 4 Hydrogen to generate the six responses. I used DeepL to improve grammar and spelling in this report.
+
+\reportsection{Papers}
+
+{\small
+    \paperref{He et al. (2017)}{10.1145/3038912.3052569}
+    \enspace\textbar\enspace
+    \paperref{Ferrari Dacrema et al. (2019)}{10.1145/3298689.3347058}\par
+    \paperref{Hill and Barton (2005)}{10.1038/435293a}
+    \enspace\textbar\enspace
+    \paperref{Peperkoorn et al. (2024)}{10.1038/s41598-024-81373-3}\par
+    \paperref{Rauscher et al. (1995)}{10.1016/0304-3940(94)11221-4}
+    \enspace\textbar\enspace
+    \paperref{Steele et al. (1999)}{10.1111/1467-9280.00169}\par
+}
+\end{document}

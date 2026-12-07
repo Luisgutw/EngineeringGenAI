@@ -1,0 +1,8 @@
+| Paper pair | Strategy | Conflict type correct? | Claim correct? | Explanation (1–5) | Assessment |
+|---|---|---|---|---:|---|
+| Neural recommendation | Direct | No — non-standard label | Yes | 4 | Correctly identifies the stronger baselines on both datasets. It leaves out that Paper B reproduced the original NeuMF results. |
+| Neural recommendation | Structured | Yes — methodological disagreement | Yes | 4 | Gives the correct dataset-specific comparisons. It overstates the evidence that selecting training epochs on the test set explains the change in ranking. |
+| Red advantage | Direct | No — non-standard label | Yes | 4 | Distinguishes the 2004 result from the pooled result and preserves the pre-2005 finding for close bouts. It states too confidently that the effect later disappeared. |
+| Red advantage | Structured | No — `contradictory_results` | Yes | 3 | Reports the main results correctly but gives too little weight to the different time periods. It also suggests a stronger link to rule changes than the study establishes. |
+| Mozart effect | Direct | No — non-standard label | Yes | 4 | Correctly explains that scores improved across all groups and that the replication found no Mozart-specific benefit. It omits the differences in group assignment and the pretest interval. |
+| Mozart effect | Structured | Yes — replication failure | Yes | 5 | Identifies the replicated conditions, the differences in the procedure, and the lack of a significant difference in improvement between groups. |

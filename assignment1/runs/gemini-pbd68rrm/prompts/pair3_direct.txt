@@ -1,0 +1,288 @@
+Compare Paper A and Paper B and identify their main scientific disagreement.
+
+Identify the main disagreement and explain it using the evidence from both papers.
+
+Return only a valid JSON object with these three fields:
+{
+  "conflicting_claim": "",
+  "conflict_type": "",
+  "explanation": ""
+}
+
+Use the supplied text as evidence. Do not invent missing details.
+
+Paper A:
+Abstract
+Motivated by predictions of a structured neuronal model of the cortex, we performed a behavioral experiment which showed that
+listening to a Mozart piano sonata produced significant short-term enhancement of spatial-temporal reasoning in college students. Here
+we present results from an experiment which replicates these findings, and shows that (i) 'repetitive' music does not enhance reasoning:
+(ii) a taped short story does not enhance reasoning; and (iii) short-term memory is not enhanced. We propose experiments designed to
+explore the neurophysiological bases of this causal enhancement of spatial-temporal reasoning by music, and begin to search for
+quantitative measures of further higher cognitive effects of music.
+
+We performed a complementary experiment to determine if short-term causal enhancements of pattern development could be invoked by merely listening to music
+[7]. Thirty-six undergraduates listened to 10 min of Mozart's Sonata for Two Pianos, K. 448, and scored 8 to 9
+points higher on the spatial IQ subtest of the StanfordBinet Intelligence Scale [12] than after they listened to
+taped relaxation instructions or silence. This facilitation
+lasted only 10-15 min.
+In the present study, 79 students participated for five
+consecutive days. We issued all students 16 Paper Folding
+and Cutting (PF&C) items on the first day of the experiment (Fig. 3), and then divided them into three groups
+with equivalent abilities. We also issued 16 short-term
+memory items. Of the three sub-tests in the spatial reasoning portion of Stanford-Binet's Intelligence Scale, we
+chose the PF&C task because it best fit our concept of
+spatial-temporal pattern development [3].
+Each PF&C item was projected for 1 min. On days 2--
+4, the three groups were separated, and then participated
+as follows: On each day, the Silence group sat in silence
+for 10 min and were then tested with 16 new PF&C items:
+the Mozart group listened to 10 min of Mozart's Sonata
+K. 448 and were tested with the same 16 PF&C items as
+the Silence group. The Mixed group listened to 10 min of
+something different every day. On Day 2 they heard a
+minimalist work by Philip Glass; on Day 3 they heard an
+audio-taped story; and on Day 4 they heard a dance
+(trance) piece. They were tested on the same PF&C items
+as the other groups after each of these conditions.
+The results for Days I and 2 are shown in Fig. 4. A 3
+(listening condition) by 2 (day) ANOVA revealed a significant day (F(1.76) = 31.75, Р < 0.001) effect and a significant day by condition interaction (F(2.76) = 6.38,
+P< 0.01), as shown in Fig. 4A. Both are due to the large
+increase in correct scores for the Mozart group. Thus, in
+addition to reproducing the original findings [8] of the
+Mozart enhancement with respect to silence, this showed
+that repetitive music produced no enhancement of spatialtemporal reasoning.
+Further, these enhancements were not only highly
+significant, but were quantitatively very large: Consider
+the subjects who got <9 correct on day 1 (Fig. 4B).
+Again, a 3 by 2 ANOVA revealed a significant day
+(F(1.33) = 17.14, P < 0.001) effect and a significant day by
+condition interaction (F(2.33) = 5.12, P <0.01), again due
+to the large increase in correct scores for the Mozart
+group. The increases from day 1 to day 2 were 62% for
+the Mozart group versus 14% for the Silence group and
+11% for the Mixed group.
+The Mozart group attained the highest scores on days
+3-5, but the Silence and Mozart groups did not differ
+significantly on days 3, 4 or 5. The Mixed group's scores
+remained significantly below those of the other groups.
+The immediate improvement of the Mozart group's
+scores was due to listening to the music, whereas the
+improvement of the Silence group's scores was probably
+the outcome of a learning curve. Including more difficult items (such as the symmetry operations shown in
+Fig. 3) should flatten this learning curve, remove the
+ceiling effect, and determine if the Mozart group's scores
+continue to improve relative to controls in subsequent
+days.
+On day 5, the Mixed group was divided into two new
+groups with equal means and distributions, based on their
+day 1 memory items. The two groups were separated; one
+listened to the same Mozart Sonata, and the other group
+heard nothing. Immediately afterwards, we issued both
+groups the same 16 new memory items, which were difficult to memorize using a rhythmic pattern (e.g., M 9!B2
+? N %). Each was presented for 5 s, and the students were
+to write down what they remembered in the correct order.
+As predicted, the Silence (M = 7.85) and the Mozart
+(M =7.54) groups did not differ (t = 0.18, ns).
+It is important to note that the PF&C task is not simply
+a spatial recognition task; it is a temporal series of spatial
+tasks. The model [3] predicts that such spatial-temporal
+patterns will be enhanced by the Mozart sonata. The introduction of symmetry operations (such as spatial rotation and/or mirror reflection) into the PF&C tasks (Fig. 3)
+should produce even larger effects.
+We chose Mozart since he was composing at the age of
+four. Thus we expect that Mozart was exploiting the inherent repertoire of spatial-temporal firing patterns in the
+cortex. While one might explore the many possibilities
+with a large number of styles and composers, it would be
+more interesting to investigate the underlying neurophysiological bases using behavioral studies in conjunction with EEG investigations. Petsche and colleagues
+have shown [7] through EEG coherence analyses that not
+only is listening to music processed in many cortical areas, but that there are very large differences in how Mоzart is processed versus Schönberg. We suggest a study of
+the coherence EEG patterns (and also EEG spatialtemporal patterns [10]) of subjects listening to the Mozart
+Sonata versus the two types of music which did not en-
+hance spatial task performance. The EEG coherence patterns could be examined during spatial-temporal task performance and compared to the music listening EEG data.
+One might then predict whether a specific piece of music
+will generate the 'Mozart effect'.
+Our proposed mechanisms for the enhancement of
+spatial reasoning by music include the following. (i) Listening to music helps 'organize' the cortical firing patterns so that they do not wash out for other pattern development functions, in particular, the right hemisphere
+processes of spatial-temporal task performance. (ii) Music
+acts as an 'exercise' for exciting and priming the common
+repertoire and sequential flow of the cortical firing patterns responsible for higher brain functions. (iii) The cortical symmetry operations among the inherent patterns
+(Fig. 2), are enhanced and facilitated by music.
+These results encourage us to consider the implications
+of the two theoretical types of trion model evolutions
+(analytic and creative; Fig. 2). The cortical pattern evolutions necessary for the PF&C tasks may correspond to the
+analytic evolutions in Fig. 2A (sequential evolution of the
+inherent firing patterns) whereas the cortical pattern evolutions necessary for creative tasks correspond to the
+creative evolutions in Fig. 2B (in which specific inherent
+firing patterns appear and reappear in forms related by
+symmetry operations [5]). We suggest including master
+chess players in similar experimental designs. There are
+standard chess exercises and problems of the analytic
+variety and of the creative variety. Listening to the Mozart Sonata should produce short-term performance enhancement of the analytic chess exercises; somewhat different music would be necessary to enhance performance
+of the creative exercises. (All music excites both types of
+evolutions in different proportions, and all reasoning involves both the analytic and creative evolutions.) This
+experiment will not be trivial, and the significance of a
+successful result is enormous.
+Perhaps the cortex's response to music is the 'Rosetta
+Stone' for the 'code' or internal language of higher brain
+function.
+These studies were supported by the National AsSociation of Music Merchants, the Orange County Philharmonic Society, the Ralph and Leona Gerard Foundation,
+The Seaver Institute, Walter Cruttenden and Associates,
+the National Piano Foundation, and the National Academy of Recording Arts and Sciences. We thank K. Vo, Н.
+Nguyen, S. Sangha, W. Boettcher, M. Bodner, N.
+Nguyen, L. Shaw, J. Harper and C. Bander for help with
+the experiment, W. Boettcher, X. Leng, J. McGaugh, R.
+Newcomb, H. Petsche, A. von Stein and J. Yedidia for
+helpful discussions, and D. Remler for his help in choosing the Mozart Sonata.
+
+
+Paper B:
+Abstract—The Mozart effect is the purported increase in spatial-
+reasoning performance immediately after exposure to a Mozart piano
+sonata. Several laboratories have been unable to confirm the existence
+of the effect despite two positive reports from the original laboratory.
+The authors of the original studies have provided a list of key proce-
+dural components to produce the effect. This experiment attempted to
+produce a Mozart effect by following those procedural instructions
+and replicating the procedure of one of the original positive reports.
+The experiment failed to produce either a statistically significant
+Mozart effect or an effect size suggesting practical significance. This
+general lack of effect is consistent with previous work by other inves-
+tigators. We conclude that there is little evidence to support basing
+intellectual intervention programs on the existence of the Mozart
+effect
+METHOD
+Participants
+Rauscher et al. (1995) employed 79 participants, distributed among
+three conditions. This study involved 125 participants (42 male and 83
+female) distributed among three conditions. Participants came from
+introductory psychology courses and received credit for participation.
+Materials and Apparatus
+Rauscher et al. (1995) used several sets of 16 PF&C items that
+were derived from the Stanford-Binet IQ measure. (The actual test
+contains 2 practice items and 18 test items.) We used two sets of 16
+PF&C items; each set was composed approximately of half derived
+items and half true items from the Stanford-Binet measure. The PF&C
+sets were of approximately equal difficulty and had been developed in
+another laboratory (Rideout & Laubach, 1996).1 Each PF&C item was
+adjusted in size to occupy the center portion of an overhead trans-
+parency measuring 21.5 by 28 cm. Figure 1 shows an example PF&C
+item.
+Stimulus tapes were created from the CD performances used in
+Rauscher et al. (1995). Mozart’s Sonata for Two Pianos, K. 448
+(Mozart, 1985, track 1) is a lively three-movement piece. Although
+invariably described as 10 min in duration, the first section (Allegro
+con spirito) is actually 8 min, 24 s in duration in this performance.
+Philip Glass’s (1973, track 1) Music With Changing Parts is more than
+60 min in duration without break; the first 8 min, 24 s was recorded
+for use in the experiment. The Glass composition eschews a tradition-
+al melody and uses repetition of units. The units are often only a few
+seconds long, and the repetition often lasts for several minutes.
+Exposure to music is an established mood-induction technique, and
+musical selections by Mozart have been used to induce a mood of ela-
+tion (Kenealy, 1997; Westerman, Spies, Stahl, & Hesse, 1996). It has
+been suggested that the performance difference interpreted as evidence
+of a Mozart effect could be produced indirectly through differences in
+ood or arousal among treatments (Steele et al., 1997). We therefore
+used a mood measure to investigate this possibility. Individuals
+described the Mozart selection as “lively,” “bouncy,” and “happy”; the
+same individuals described the Glass selection as “repetitive,” “obnox-
+ious,” and “grating.” We hypothesized that such different reactions
+would be captured in a measure of mood. The 65-question Profile of
+Mood States (POMS; Educational & Industrial Testing Service, 1971)
+was adapted for use in this experiment by drawing 3 questions from
+each of the six mood factors reported by the measure. The factors are
+Depression, Tension, Anger, Vigor, Fatigue, and Confusion. Two ques-
+tions unrelated to the POMS were added, 1 to begin and 1 to end our
+measure, for a total of 20 questions on mood, all answered using a 5-
+point ordinal scale. Our prediction was that the Glass selection would
+produce stronger indications of unpleasant mood relative to the Mozart
+sonata.
+Tapes for the Mozart and the Glass selections were prepared from
+the CD recordings and were played on a Sony CFD-545 unit.
+Procedure
+Rauscher et al. (1995) used the following experimental procedure.
+First, all subjects were administered 16 PF&C items as a pretest. On
+the basis of their performance, they were assigned to create three
+groups of “equivalent capabilities.” The next day, the three groups
+were exposed to 10 min of a stimulus condition and immediately test-
+ed with 16 PF&C items. The stimulus conditions consisted of listen-
+ing to either the Mozart or the Glass selection or sitting in silence.
+Each PF&C item was shown via an overhead projector for 1 min, with
+a 5-s warning of the end of that trial. The three groups repeated this
+daily procedure for 3 additional days, with the exception that the
+group that heard the Glass selection heard other material on succeed-
+ing days.
+Our procedure was slightly different. Because the Mozart effect
+was significant only on the 1st posttreatment day in the study by
+Rauscher et al. (1995), we restricted our experiment to the one post-
+treatment assessment. Performance on the PF&C pretest was not
+scored prior to group assignment. Instead, we assumed that random
+assignment would create equivalent groups. For schedule reasons, a
+time period of 48 hr elapsed between sessions for our participants.
+Rauscher and Shaw’s (1998) concern was that the pretest should not
+occur too close in time to the treatment condition; consequently, our
+lengthening of the interval by an additional 24 hr between pretest and
+treatment condition should not have affected the results adversely.
+Sessions were conducted in the early evening when the psycholo-
+gy building was quiet. Participants were recruited to create a group of
+15 students per session. Participants arrived at the first session and
+were informed that they would be participating in a “puzzle experi-
+ment.” The two sample PF&C items from the Stanford-Binet IQ mea-
+sure were used to explain the task. The first sample item was projected
+onto a white screen measuring 3.5 m by 3.5 m. The experimenter
+explained the task using instructions slightly modified and abbreviat-
+ed from the instructions provided by the Stanford-Binet measure. The
+second sample S-B PF&C item was then presented and explained.
+After the participants were given the opportunity to ask questions,
+answer sheets were provided, and 16 PF&C items were projected for
+up to 1 min each (depending on how quickly all subjects had made
+their choice), with a 5-s warning of the end of each 1-min period. The
+number of participants was limited to approximately 15 per session to
+ensure that distance from the screen and visibility of the projected
+PF&C item were equal for all participants.
+The second session began 48 hr later. Participants were reminded
+of the nature of the task, and answer sheets were distributed. Follow-
+ing exposure to the scheduled stimulus condition, participants were
+immediately tested on a new set of 16 PF&C items. The two sets of
+PF&C items were used in counterbalanced order across sessions and
+groups. After completing the PF&C task, the participants were imme-
+diately given the mood assessment instrument and instructed to indi-
+cate their mood when the PF&C task began. Performance on the
+PF&C items and answers to the mood questions were analyzed at a
+later date.
+RESULTS
+Table 1 shows the results of the experiment. The results are
+grouped according to subjects’ assignment to treatment condition, but
+pretest results show performance on PF&C items prior to the treatment
+condition. The pretest results indicate that random assignment was
+Table 1. Mean number of Paper Folding and Cutting items
+answered correctly
+Pretest Posttreatment
+Listening condition N M SE M SE
+Mozart 44 9.66 0.56 11.77 0.48
+Silence 42 9.88 0.47 11.60 0.43
+Glass 39 9.90 0.70 12.15 0.62
+successful in creating groups not significantly different in initial task
+performance, F(2, 122) = 0.05, p = .95.
+The posttreatment results, the mean number of PF&C items chosen
+correctly after exposure to the scheduled treatment condition, indicate
+that improvement in performance was approximately equal for all
+groups. This interpretation is supported by the results of analysis of
+variance: There was a significant main effect of session, F(1, 122) =
+76.1, p < .001, but no significant effect of treatment, F(2, 122) = 0.11,
+p = .89, and no significant interaction of treatment by session, F(2,
+122) = 0.48, p = .62.
+A more sensitive measure is to assess relative change at the level of
+the individual. An analysis of covariance was used to examine post-
+treatment performance, adjusted for an individual’s initial perfor-
+mance on the PF&C task. There was no significant treatment effect
+observed with this procedure either, F(2, 121) = 0.61, p = .55.
+Treatment condition did not influence cognitive task scores but did
+influence mood scores in the anticipated manner. Significant differ-
+ences among the groups were seen for both the Tension factor, F(2,
+122) = 6.32, p = .002, and the Anger factor, F(2, 122) = 7.21, p = .001.
+Tension scores were highest for the Glass group, intermediate for the
+silence group, and lowest for the Mozart group (Tukey HSD pair-wise
+probabilities: Glass vs. Mozart, p = .001; Glass vs. silence, p = .075).
+Anger scores were also highest for the Glass group, intermediate for the
+silence group, and lowest for the Mozart group (Tukey HSD pair-wise
+probabilities: Glass vs. Mozart, p = .001; Glass vs. silence, p = .019).

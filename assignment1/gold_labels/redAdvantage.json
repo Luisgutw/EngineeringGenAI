@@ -1,0 +1,17 @@
+{
+ "pair_id": "gutwein-pair2",
+ "domain": "psychology",
+ "paper_a": {
+ "title": "Red enhances human performance in contests", "authors": "Hill, Russell and Barton, Robert", "year": 2005,
+ "doi_or_url": "10.1038/435293a"
+ },
+ "paper_b": {
+ "title": "Meta-analysis of the red advantage in combat sports", "authors": "Peperkoorn, L.S., Hill, R.A., Barton, R.A. et al.", "year": 2024,
+ "doi_or_url": "https://doi.org/10.1038/s41598-024-81373-3"
+ },
+ "conflicting_claim": "Athletes wearing red are more likely to win than athletes wearing blue in combat sports.",
+ "conflict_type": "Scope mismatch",
+ "evidence_a": "p. 293, Figure 1a: Across four combat sports at the 2004 Athens Olympics, athletes wearing red won approximately 55% of fights, a statistically significant departure from an even split. The authors report that the overall pattern was driven mainly by fights between closely matched opponents.",
+ "evidence_b": "Results, 'Full analyses': Across 6,589 fights from seven Summer Olympics and nine World Boxing Championships, athletes wearing red won 50.5% of fights. In the 'Pre-2005 analyses', the estimated win rate for athletes wearing red was 56.1% in the closest quarter of fights.",
+ "explanation": "The disagreement concerns how broadly the Athens 2004 finding applies. Hill and Barton observed a red advantage at a single Olympics, while Peperkoorn et al. found no statistically significant overall advantage across tournaments from 1996 to 2021. The later study still found evidence of a red advantage in closely matched fights before 2005, suggesting that the result depends on the time period and how closely opponents are matched."
+}

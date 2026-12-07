@@ -1,0 +1,328 @@
+Compare Paper A and Paper B and identify their main scientific disagreement.
+
+Identify the main disagreement and explain it using the evidence from both papers.
+
+Return only a valid JSON object with these three fields:
+{
+  "conflicting_claim": "",
+  "conflict_type": "",
+  "explanation": ""
+}
+
+Use the supplied text as evidence. Do not invent missing details.
+
+Paper A:
+Red enhances human performance in contests
+Signals biologically attributed to red coloration in males may operate in the arena of combat sports.
+Red coloration is a sexually selected, testosterone-dependent signal of male quality in a
+variety of animals1–5, and in some non-human
+species a male’s dominance can be experimentally increased by attaching artificial red
+stimuli6
+. Here we show that a similar effect can
+influence the outcome of physical contests in
+humans — across a range of sports, we find
+that wearing red is consistently associated with
+a higher probability of winning. These results
+indicate not only that sexual selection may
+have influenced the evolution of human
+response to colours, but also that the colour of
+sportswear needs to be taken into account to
+ensure a level playing field in sport.
+Although other colours are also present in
+animal displays, it is specifically the presence
+and intensity of red coloration that correlates
+with male dominance and testosterone
+levels3–5. In humans, anger is associated with a
+reddening of the skin due to increased blood
+flow7,8, whereas fear is associated with
+increased pallor in similarly threatening situations9
+. Hence, increased redness during
+aggressive interactions may reflect relative
+dominance. Because artificial stimuli can
+exploit innate responses to natural stimuli6,10,
+we tested whether wearing red might
+influence the outcome of physical contests
+in humans.
+In the 2004 Olympic Games, contestants in
+four combat sports (boxing, tae kwon do,
+Greco–Roman wrestling and freestyle
+wrestling) were randomly assigned red or blue
+outfits (or body protectors). If colour has no
+effect on the outcome of contests, the number
+of winners wearing red should be statistically
+indistinguishable from the number of winners
+wearing blue. However, we found that for
+all four competitions, there is a consistent
+and statistically significant pattern in which
+contestants wearing red win more fights
+(2
+4.19, d.f.1, P0.041; Fig. 1a). This
+result is remarkably consistent across rounds
+in each competition, with 16 of 21 rounds having more red than blue winners, and only four
+rounds having more blue winners (sign test,
+P0.012). The effect is the same across the
+weight classes in each sport: 19 of 29 classes
+had more red winners, with only six classes having more blue winners (sign test, P0.015).
+(For methods, see supplementary information.)
+Given the undoubted role of other factors,
+such as skill and strength, it is likely that the
+red advantage will determine the outcome
+only in relatively symmetric contests. That is,
+wearing red presumably tips the balance
+between losing and winning only when other
+factors are fairly equal. We found that this is
+indeed the case: only in contests between individuals of similar ability were there significantly more red than blue winners (2
+6.07,
+d.f.1, P0.014), with the red advantage
+seeming to decline as asymmetries in competitive ability increase (Fig. 1b). Hence, although
+the effect is significant for the pooled data
+shown in Fig. 1a, this is due principally to the
+results for relatively symmetric contests.
+These results indicate that artificial colours
+may influence the outcome of physical contests in humans. A preliminary analysis of the
+results of the Euro 2004 international soccer
+tournament, in which teams wore shirts of different colours in different matches, suggests
+that wearing red may also bestow an advantage
+in team sports and when opponents wear
+colours other than blue. We compared the performance of five teams that wore a predominantly red shirt against their performance
+when wearing a different shirt colour (four
+played their other matches in white, one in
+blue). We found that all five had better results
+when playing in red (paired t-test, t3.15,
+d.f.4, P0.034), largely as a result of scoring
+more goals (t2.98, d.f.4, P0.041)
+(further details are available from the authors).
+Hence, colour of sportswear may affect outcomes in a wide variety of sporting contexts.
+Colour is thought to influence human
+mood, emotions and expressed aggression, and
+is a recognized element of signalling in competitive interactions in many non-human
+species. But it has not hitherto been suspected
+to be a factor in human contests. Given the
+ubiquity of aggressive competition throughout
+human societies and history, our results suggest that the evolutionary psychology of colour
+is likely to be a fertile field for further investigation. The implications for regulations governing sporting attire may also be important.
+
+Figure 1 | Influence of colour of sporting attire on the outcome of competitive sports. a, Proportion of
+contests in Olympic combat sports won by competitors wearing red (right bars) or blue (left bars)
+outfits for all sports combined and for the individual sports of boxing (Box), tae kwon do (TKD),
+Greco-Roman wrestling (G–R W) and freestyle wrestling (Free W). b, Proportion of contests won by
+competitors wearing red or blue given different degrees of relative ability (asymmetry) in the two
+competitors in each bout. No significant differences exist between the number of red and blue wins
+for contests with small (2
+2.21, d.f.1, P0.14), medium (2
+0.47, d.f.1, P0.50) or large
+asymmetries (2
+0.21, d.f.1, P0.64) in competitive ability. Black lines at 0.5 indicate the expected
+proportion of wins by red or blue under the null hypothesis that colour has no effect on contest
+outcomes. For details of data collection and analyses, see supplementary information.
+
+4. EXPERIMENTS
+In this section, we conduct experiments with the aim of
+answering the following research questions:
+RQ1 Do our proposed NCF methods outperform the stateof-the-art implicit collaborative filtering methods?
+RQ2 How does our proposed optimization framework (log
+loss with negative sampling) work for the recommendation task?
+RQ3 Are deeper layers of hidden units helpful for learning
+from user–item interaction data?
+In what follows, we first present the experimental settings,
+followed by answering the above three research questions.
+4.1 Experimental Settings
+Datasets. We experimented with two publicly accessible
+datasets: MovieLens4
+and Pinterest5
+. The characteristics of
+the two datasets are summarized in Table 1.
+1. MovieLens. This movie rating dataset has been
+widely used to evaluate collaborative filtering algorithms.
+We used the version containing one million ratings, where
+each user has at least 20 ratings. While it is an explicit
+feedback data, we have intentionally chosen it to investigate
+the performance of learning from the implicit signal [21] of
+explicit feedback. To this end, we transformed it into implicit data, where each entry is marked as 0 or 1 indicating
+whether the user has rated the item.
+2. Pinterest. This implicit feedback data is constructed
+by [8] for evaluating content-based image recommendation.
+The original data is very large but highly sparse. For example, over 20% of users have only one pin, making it difficult
+to evaluate collaborative filtering algorithms. As such, we
+filtered the dataset in the same way as the MovieLens data
+that retained only users with at least 20 interactions (pins).
+This results in a subset of the data that contains 55, 187
+users and 1, 500, 809 interactions. Each interaction denotes
+whether the user has pinned the image to her own board.
+Evaluation Protocols. To evaluate the performance of
+item recommendation, we adopted the leave-one-out evaluation, which has been widely used in literature [1, 14, 27].
+For each user, we held-out her latest interaction as the test
+set and utilized the remaining data for training. Since it is
+too time-consuming to rank all items for every user during
+evaluation, we followed the common strategy [6, 21] that
+randomly samples 100 items that are not interacted by the
+user, ranking the test item among the 100 items. The performance of a ranked list is judged by Hit Ratio (HR) and Normalized Discounted Cumulative Gain (NDCG) [11]. Without special mention, we truncated the ranked list at 10 for
+both metrics. As such, the HR intuitively measures whether
+the test item is present on the top-10 list, and the NDCG
+accounts for the position of the hit by assigning higher scores
+to hits at top ranks. We calculated both metrics for each
+test user and reported the average score.
+Baselines. We compared our proposed NCF methods (GMF,
+MLP and NeuMF) with the following methods:
+- ItemPop. Items are ranked by their popularity judged
+by the number of interactions. This is a non-personalized
+method to benchmark the recommendation performance [27].
+- ItemKNN [31]. This is the standard item-based collaborative filtering method. We followed the setting of [19]
+to adapt it for implicit data.
+- BPR [27]. This method optimizes the MF model of
+Equation 2 with a pairwise ranking loss, which is tailored
+to learn from implicit feedback. It is a highly competitive
+baseline for item recommendation. We used a fixed learning
+rate, varying it and reporting the best performance.
+- eALS [14]. This is a state-of-the-art MF method for
+item recommendation. It optimizes the squared loss of Equation 5, treating all unobserved interactions as negative instances and weighting them non-uniformly by the item popularity. Since eALS shows superior performance over the
+uniform-weighting method WMF [19], we do not further report WMF’s performance.
+As our proposed methods aim to model the relationship
+between users and items, we mainly compare with user–
+item models. We leave out the comparison with item–item
+models, such as SLIM [25] and CDAE [44], because the performance difference may be caused by the user models for
+personalization (as they are item–item model).
+Parameter Settings. We implemented our proposed methods based on Keras6
+. To determine hyper-parameters of
+NCF methods, we randomly sampled one interaction for
+6
+https://github.com/hexiangnan/neural_
+collaborative_filtering
+each user as the validation data and tuned hyper-parameters
+on it. All NCF models are learnt by optimizing the log loss
+of Equation 7, where we sampled four negative instances
+per positive instance. For NCF models that are trained
+from scratch, we randomly initialized model parameters with
+a Gaussian distribution (with a mean of 0 and standard
+deviation of 0.01), optimizing the model with mini-batch
+Adam [20]. We tested the batch size of [128, 256, 512, 1024],
+and the learning rate of [0.0001 ,0.0005, 0.001, 0.005]. Since
+the last hidden layer of NCF determines the model capability, we term it as predictive factors and evaluated the
+factors of [8, 16, 32, 64]. It is worth noting that large factors
+may cause overfitting and degrade the performance. Without special mention, we employed three hidden layers for
+MLP; for example, if the size of predictive factors is 8, then
+the architecture of the neural CF layers is 32 → 16 → 8, and
+the embedding size is 16. For the NeuMF with pre-training,
+α was set to 0.5, allowing the pre-trained GMF and MLP to
+contribute equally to NeuMF’s initialization.
+4.2 Performance Comparison (RQ1)
+Figure 4 shows the performance of HR@10 and NDCG@10
+with respect to the number of predictive factors. For MF
+methods BPR and eALS, the number of predictive factors
+is equal to the number of latent factors. For ItemKNN, we
+tested different neighbor sizes and reported the best performance. Due to the weak performance of ItemPop, it is
+omitted in Figure 4 to better highlight the performance difference of personalized methods.
+First, we can see that NeuMF achieves the best performance on both datasets, significantly outperforming the stateof-the-art methods eALS and BPR by a large margin (on
+average, the relative improvement over eALS and BPR is
+4.5% and 4.9%, respectively). For Pinterest, even with a
+small predictive factor of 8, NeuMF substantially outperforms that of eALS and BPR with a large factor of 64. This
+indicates the high expressiveness of NeuMF by fusing the
+linear MF and non-linear MLP models. Second, the other
+two NCF methods — GMF and MLP — also show quite
+strong performance. Between them, MLP slightly underperforms GMF. Note that MLP can be further improved by
+adding more hidden layers (see Section 4.4), and here we
+only show the performance of three layers. For small predictive factors, GMF outperforms eALS on both datasets;
+although GMF suffers from overfitting for large factors, its
+best performance obtained is better than (or on par with)
+that of eALS. Lastly, GMF shows consistent improvements
+over BPR, admitting the effectiveness of the classificationaware log loss for the recommendation task, since GMF and
+BPR learn the same MF model but with different objective
+functions.
+Figure 5 shows the performance of Top-K recommended
+lists where the ranking position K ranges from 1 to 10. To
+make the figure more clear, we show the performance of
+NeuMF rather than all three NCF methods. As can be
+seen, NeuMF demonstrates consistent improvements over
+other methods across positions, and we further conducted
+one-sample paired t-tests, verifying that all improvements
+are statistically significant for p < 0.01. For baseline methods, eALS outperforms BPR on MovieLens with about 5.1%
+relative improvement, while underperforms BPR on Pinterest in terms of NDCG. This is consistent with [14]’s finding
+that BPR can be a strong performer for ranking performance
+owing to its pairwise ranking-aware learner. The neighborbased ItemKNN underperforms model-based methods. And
+ItemPop performs the worst, indicating the necessity of modeling users’ personalized preferences, rather than just recommending popular items to users.
+4.2.1 Utility of Pre-training
+To demonstrate the utility of pre-training for NeuMF, we
+compared the performance of two versions of NeuMF —
+with and without pre-training. For NeuMF without pretraining, we used the Adam to learn it with random initializations. As shown in Table 2, the NeuMF with pretraining achieves better performance in most cases; only
+for MovieLens with a small predictive factors of 8, the pretraining method performs slightly worse. The relative improvements of the NeuMF with pre-training are 2.2% and
+1.1% for MovieLens and Pinterest, respectively. This result justifies the usefulness of our pre-training method for
+initializing NeuMF.
+
+
+Paper B:
+Research has previously documented that across a range of Olympic combat sports, wearing red is
+associated with a higher probability of winning contests, especially when bouts are close. Yet, the
+hypothesis for a red advantage has not been systematically examined across multiple tournaments.
+Here, we report 6,589 contest outcomes for boxing, taekwondo, and wrestling from seven Summer
+Olympic Games (1996–2020) and nine World Boxing Championships (2005–2021). Using meta-analytic
+techniques, we found 50.5% wins by red for the overall data, which was not a statistically significant
+bias. Analyses of close contests resulted in 51.5% red wins, also not significantly different from the null
+expectation of equal proportions. Before 2005, however, when the red advantage was first reported
+and prior to changes in particular tournament rules, there was some support for a red advantage in
+close contests, with 56.8% of bouts won by red. It is possible that knowledge of the effect, as well
+as rule changes in each of the sports, have reduced the chances of a small effect being manifested,
+leading to the disappearance of the red advantage in competition results.
+Results
+Pre-2005 analyses
+To assess the presence and magnitude of a red advantage before and up to Hill and Barton’s publication1
+, we
+examined contest outcomes at the 1996, 2000, and 2004 Summer Olympic Games for boxing, taekwondo, freestyle wrestling, and Greco-Roman wrestling. This analysis allows an estimate of the red advantage before its
+awareness and rule changes in subsequent years.
+We conducted a meta-analysis in R39using the meta package40,41to estimate a summary effect size for all
+competitions combined using a random effects model42. As recommended for meta-analyses of proportions, the
+logit transformation for proportions was performed43. Agresti-Coull intervals were used to obtain 95% binomial
+proportion confidence intervals44. Out of 1,364 bouts, 709 were won by contestants wearing red (51.98%). Note
+that the random effects estimate is higher as it gives more weight to small competitions compared to the common
+effects model45; µ= 0.5345; 95% CI: 0.4936 – 0.5749. As 0.50 is within the 95% confidence interval, the summary
+estimate of 0.53 is not significantly different from the null expectation of equality between proportions of wins by
+red or blue, despite the fact that 9 out of 11 tournaments are in the direction of the red advantage. The expected
+range of true effects in similar competitions, as captured by the prediction interval, is 0.4377–0.6287. The
+viability of the null hypothesis that all competitions share a common effect size is supported by the Q statistic:
+Q(10)=16.74, p=0.080. The variance of the true effect sizes (τ2
+) as estimated by the variance of observed effects
+(T2
+) yields an estimate of 0.023. With an overall proportion estimate of 0.53, this means that most competitions
+fall close to its summary estimate. Although the ratio of true heterogeneity to total variance across the observed
+effect estimates (I
+2
+) is 40.3%, indicating moderate inconsistency across the findings of the competitions. Figure 1
+displays the forest plot for all included competitions.
+Hill and Barton1
+ hypothesized that the red advantage would determine the outcome only in relatively
+symmetrical contests. Therefore, to assess if the winning red effect is especially pronounced in symmetrical
+competitions (as indicated by a small points difference between contestants), we divided the competitions won
+on points into four quartiles. The first quartile represents the more symmetric fights while the fourth quartile
+represents more asymmetric fights. To determine whether the use of a different cut-off point yields different
+results, we also calculated tertiles.
+A meta-analysis was conducted on both the first quartile data and the first tertile data to estimate a summary
+effect size using the random effects model for the data up to 2005. The quartile meta-analysis yielded a summary
+proportion of 0.5610 (95% CI: 0.5068–0.6138; prediction interval: 0.4984–0.6217). That is, for the first quartile
+data of pre-2005 competitions, red fighters won 56% of contests. As indicated by the confidence interval, this is
+significantly different from the null expectation of equality of proportions. Note, however, that the number of
+observations is relatively small and hence the exclusion of a single competition can entail a crossover of the 95%
+CI with 0.50. The observed heterogeneity was very small, Q(10)=7.69, p=0.660; T2=0.00, I
+2=0.0%. Similarly,
+the tertile meta-analysis resulted in a summary proportion of 0.5683 (95% CI: 0.5166–0.6185; prediction
+interval: 0.4807–0.6519) and small heterogeneity between competitions, Q(10)=11.04, p=0.355; T2=0.013,
+I
+2=9.4%. Figures 2a and 2b display the forest plots for first quartile and first tertile data, respectively.
+Full analyses
+To estimate a summary effect size for all competitions combined across all years (1996–2021) we again conducted
+a meta-analysis using a random effects model. Out of 6,589 bouts, 3,328 were won by contestants wearing red
+(50.51%; µ = 0.5051; 95% CI: 0.4930–0.5172; prediction interval: 0.4925–0.5177). This result is not significantly
+different from the null expectation of equality between proportions of wins by red or blue. The viability of the
+null hypothesis that all competitions share a common effect size is supported by the Q statistic: Q(31)=32.77,
+p=0.380. Nearly all competitions fall very close to its summary estimate of 0.505 (T2=0.00). This is also evident
+from the ratio of true heterogeneity to total variance across the observed effect estimates, I
+2=5.4%. Figure 3
+displays the forest plot for all included competitions and Supplementary Table 1 contains additional one sample
+proportion tests.
+As part of the points analyses, a meta-analysis was conducted on both the first quartile data and the first
+tertile data to estimate a summary effect size using the random effects model for all data. The quartile metaanalysis yielded a non-significant summary proportion of 0.5159 (95% CI: 0.4914 –0.5402; prediction interval:
+0.4904–0.5413). The observed heterogeneity was very small, Q(31)=24.26, p=0.800; T2=0.00, I
+2=0.0%.
+Similarly, the tertile meta-analysis resulted in a non-significant summary proportion of 0.5153 (95% CI: 0.4933–
+0.5373; prediction interval: 0.4794–0.5511) and small heterogeneity between competitions, Q(31)=32.65,
+p=0.386; T2=0.003, I
+2=5.1%. Forest plots are available as Supplementary Figs. 1 and 2, with additional one
+sample proportion tests reported in Supplementary Tables 2 and 3, for quartiles and tertiles, respectively.

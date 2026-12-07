@@ -1,0 +1,17 @@
+{
+ "pair_id": "gutwein-pair3",
+ "domain": "neuroscience",
+ "paper_a": {
+ "title": "Listening to Mozart enhances spatial-temporal reasoning: towards a neurophysiological basis", "authors": "Rauscher, F H et al.", "year": 1995,
+ "doi_or_url": "10.1016/0304-3940(94)11221-4"
+ },
+ "paper_b": {
+ "title": "The Mystery of the Mozart Effect: Failure to Replicate", "authors": "Steele, K. M., Bass, K. E., & Crook, M. D.", "year": 1999,
+ "doi_or_url": "https://doi.org/10.1111/1467-9280.00169"
+ },
+ "conflicting_claim": "Listening to Mozart's Sonata for Two Pianos immediately before a paper-folding-and-cutting task improves college students' spatial reasoning performance compared with listening to Philip Glass or sitting in silence.",
+ "conflict_type": "Replication failure",
+ "evidence_a": "Figure 4A: Among 79 students, the Mozart group improved from the baseline test on Day 1 to the first post-listening test on Day 2. On Day 2, the Mozart group scored significantly higher than both the silence group and the group that listened to Philip Glass.",
+ "evidence_b": "pp. 367-368, Results and Table 1: Among 125 students, the mean post-treatment scores out of 16 were 11.77 after Mozart, 11.60 after silence, and 12.15 after Philip Glass. Scores improved across sessions, but the amount of improvement did not differ significantly by listening condition.",
+ "explanation": "Steele et al. repeated the three listening conditions used in the original study's first post-listening test and used the same type of spatial reasoning task. They used random group assignment and a 48-hour interval between the pretest and the listening session, compared with about 24 hours in the original study. The replication reproduced the general improvement from pretest to post-test, but the Mozart group did not improve more than the other groups."
+}

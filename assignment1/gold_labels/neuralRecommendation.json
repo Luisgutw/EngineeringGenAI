@@ -1,0 +1,17 @@
+{
+ "pair_id": "gutwein-pair1",
+ "domain": "computer science",
+ "paper_a": {
+ "title": "Neural collaborative filtering", "authors": "He, Xiangnan and Liao, Lizi and Zhang, Hanwang and Nie, Liqiang and Hu, Xia and Chua, Tat-Seng", "year": 2017,
+ "doi_or_url": "https://doi.org/10.1145/3038912.3052569"
+ },
+ "paper_b": {
+ "title": "Are we really making much progress? A worrying analysis of recent neural recommendation approaches", "authors": "Ferrari Dacrema, Maurizio and Cremonesi, Paolo and Jannach, Dietmar", "year": 2019,
+ "doi_or_url": "https://doi.org/10.1145/3298689.3347058"
+ },
+ "conflicting_claim": "NeuMF offers a performance advantage over competitive non-neural baselines for top-10 recommendation on Pinterest and MovieLens.",
+ "conflict_type": "Methodological disagreement",
+ "evidence_a": "Section 4.2 (Performance Comparison), Figure 4: NeuMF achieves the best HR@10 and NDCG@10 among the methods evaluated on Pinterest and MovieLens. The authors report average relative improvements of 4.5% over eALS and 4.9% over BPR. Section 4.1 states that SLIM was excluded from the comparison.",
+ "evidence_b": "Section 3.5 (Neural Collaborative Filtering), Table 6: On Pinterest, ItemKNN achieves higher HR@10 (0.8744 vs. 0.8719) and NDCG@10 (0.5629 vs. 0.5536) than NeuMF. On MovieLens, SLIM achieves higher HR@10 (0.7161 vs. 0.7120) and NDCG@10 (0.4470 vs. 0.4369) than NeuMF.",
+ "explanation": "Ferrari Dacrema et al. reproduce the reported NeuMF results using the original data splits. Their re-evaluation changes how the baselines are selected and tuned: on Pinterest, their ItemKNN configuration beats NeuMF, and on MovieLens, adding SLIM changes which method ranks first. The disagreement therefore concerns how the choice of baselines affects the conclusion about NeuMF's performance advantage."
+}
